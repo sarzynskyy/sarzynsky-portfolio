@@ -63,6 +63,7 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
         <a class="vid big" href={watch(main.id)} data-yt={main.id} target="_blank" rel="noopener" aria-label={`Odtwórz: ${main.title}`}>
           <img src={u(`/yt/${main.id}.webp`)} alt="" width="1280" height="720" /><span class="play" aria-hidden="true"></span>
         </a>
+        <p class="out"><a href={watch(main.id)} target="_blank" rel="noopener">Otwórz film na YouTube</a></p>
         <dl class="nums">
           <div><dt>materiału z Tallinna</dt><dd class="display">1 TB</dd></div>
           <div><dt>montażu i produkcji</dt><dd class="display">100+ h</dd></div>
@@ -91,8 +92,8 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
         <ul class="grid">
           {road.map((v) => (
             <li><a class="vid" href={watch(v.id)} data-yt={v.id} target="_blank" rel="noopener" aria-label={`Odtwórz: ${v.title}`}>
-              <img src={u(`/yt/${v.id}.webp`)} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"></span></a>
-              <p>{v.title}</p></li>
+              <img src={u(`/yt/${v.id}.webp`)} alt="" width="1280" height="720" loading="lazy" decoding="async" /></a>
+              <p><a href={watch(v.id)} target="_blank" rel="noopener">{v.title}</a></p></li>
           ))}
         </ul>
       </section>
@@ -103,8 +104,8 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
         <ul class="grid">
           {more.map((v) => (
             <li><a class="vid" href={watch(v.id)} data-yt={v.id} target="_blank" rel="noopener" aria-label={`Odtwórz: ${v.title}`}>
-              <img src={u(`/yt/${v.id}.webp`)} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"></span></a>
-              <p>{v.title}</p></li>
+              <img src={u(`/yt/${v.id}.webp`)} alt="" width="1280" height="720" loading="lazy" decoding="async" /></a>
+              <p><a href={watch(v.id)} target="_blank" rel="noopener">{v.title}</a></p></li>
           ))}
         </ul>
       </section>
@@ -207,6 +208,10 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
   .ig blockquote a { display: flex; align-items: center; justify-content: center; min-height: 160px; border: 1px solid #fff; font-weight: 500; }
   .ig blockquote a:hover { background: #fff; color: #0b0b0b; }
   .ig iframe { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+  .grid p a { display: block; position: relative; padding-left: 24px; }
+  .grid p a::before { content: ''; position: absolute; left: 0; top: .32em; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--accent); }
+  .grid p a:hover, .out a:hover { color: var(--accent); }
+  .out a { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
   .red { margin-top: clamp(80px, 11vw, 144px); padding: clamp(48px, 8vw, 104px) 0; background: var(--accent); color: #0b0b0b; }
   .red .wrap { max-width: 1440px; margin: 0 auto; display: grid; gap: 36px; }
   .red figure { max-width: 520px; }
