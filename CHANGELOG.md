@@ -20,7 +20,7 @@ Stałe zasady: bezpieczeństwo, UX/UI (WCAG 2.2 AA, mobile-first), każda zmiana
 ## Zmiany
 
 ### 2026-12-17
-- **Nowa strona /wideo:** samodzielna wizytówka operatora i montażysty do wysyłania w mailach (bez menu, cennika i koszyka): 14 filmów z YouTube odtwarzanych po kliknięciu, 2 zapowiedzi z Instagrama (wczytywane przy przewinięciu), trójbój siłowy, dron, marki, sprzęt i kontakt. Podgląd linku z miniaturą filmu z Tallinna.
+- **Nowa strona /wideo:** samodzielna wizytówka operatora i montażysty do wysyłania w mailach (bez menu, cennika i koszyka): 14 filmów z YouTube odtwarzanych po kliknięciu, 2 zapowiedzi z Instagrama (wczytywane przy przewinięciu), trójbój siłowy ze zdjęciem z podium, dron, marki, sprzęt i kontakt. Podgląd linku z miniaturą filmu z Tallinna.
 
 ### 2026-11-24
 - **Belka, podświetlenie:** po najechaniu logo wraca do koloru, lekko się powiększa i dostaje białą poświatę, a za nim pojawia się miękka plama światła; przy kółkach z Instagrama obwódka zmienia się na czerwoną. To samo przy nawigacji klawiaturą.
