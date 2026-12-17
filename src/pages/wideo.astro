@@ -13,7 +13,7 @@ const [main, ...road] = iron.youtube;
 const more = [...by('runmageddon').youtube, ...by('maratony-rower-gory').youtube];
 const teasers = [
   { url: 'https://www.instagram.com/reel/DcMMxuUAHka/', title: 'Zapowiedź przed startem' },
-  { url: 'https://www.instagram.com/reel/DdhTcpGgp0V/', title: 'Zapowiedź filmu' },
+  { url: 'https://www.instagram.com/reel/DdhTcpGgp0V/', title: 'Zapowiedź filmu', cover: `/yt/${main.id}.webp` }, // pionowy post źle się osadza (pasek na kadrze), więc okładka + link
 ];
 const logos = clientLogos.filter((c) => c.logo);
 const total = 1 + road.length + more.length;
@@ -78,9 +78,16 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
           {teasers.map((t) => (
             <li>
               <h3>{t.title}</h3>
-              <blockquote class="instagram-media" data-instgrm-permalink={t.url} data-instgrm-version="14">
-                <a href={t.url} target="_blank" rel="noopener">Obejrzyj na Instagramie</a>
-              </blockquote>
+              {t.cover ? (
+                <a class="igcard" href={t.url} target="_blank" rel="noopener">
+                  <img src={u(t.cover)} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                  <span>Obejrzyj na Instagramie</span>
+                </a>
+              ) : (
+                <blockquote class="instagram-media" data-instgrm-permalink={t.url} data-instgrm-version="14">
+                  <a href={t.url} target="_blank" rel="noopener">Obejrzyj na Instagramie</a>
+                </blockquote>
+              )}
             </li>
           ))}
         </ul>
@@ -207,6 +214,10 @@ const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
   .ig h3 { margin-bottom: 12px; font-size: 18px; font-weight: 500; }
   .ig blockquote a { display: flex; align-items: center; justify-content: center; min-height: 160px; border: 1px solid #fff; font-weight: 500; }
   .ig blockquote a:hover { background: #fff; color: #0b0b0b; }
+  .igcard { display: block; background: #fff; color: #0b0b0b; border-radius: 3px; overflow: hidden; }
+  .igcard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .igcard span { display: flex; align-items: center; min-height: 56px; padding: 0 14px; font-weight: 500; }
+  .igcard:hover span { background: var(--accent); }
   .ig iframe { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
   .grid p a { display: block; position: relative; padding-left: 24px; }
   .grid p a::before { content: ''; position: absolute; left: 0; top: .32em; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--accent); }
