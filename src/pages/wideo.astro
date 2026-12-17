@@ -1,0 +1,224 @@
+---
+// Samodzielna strona-wizytówka do wysyłania w mailach i wiadomościach (bez menu, cennika i koszyka).
+// Filmy pochodzą z projects.js, więc nowe odcinki pojawiają się tu same.
+import '../styles/global.css';
+import { site } from '../data/site.js';
+import { projects } from '../data/projects.js';
+import { clientLogos } from '../data/clients.js';
+import { u } from '../lib/url.js';
+
+const by = (slug) => projects.find((p) => p.slug === slug);
+const iron = by('ironman-tallinn');
+const [main, ...road] = iron.youtube;
+const more = [...by('runmageddon').youtube, ...by('maratony-rower-gory').youtube];
+const teasers = [
+  { url: 'https://www.instagram.com/reel/DcMMxuUAHka/', title: 'Zapowiedź przed startem' },
+  { url: 'https://www.instagram.com/reel/DdhTcpGgp0V/', title: 'Zapowiedź filmu' },
+];
+const logos = clientLogos.filter((c) => c.logo);
+const total = 1 + road.length + more.length;
+const title = 'Jan Sarzyński | Operator i montażysta';
+const description = 'Nagrywam i montuję filmy na YouTube i do social mediów. Najlepiej czuję się w sporcie. Kraków.';
+const abs = (p) => new URL(u(p), Astro.site).href;
+const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs('/wideo')} />
+    <meta property="og:image" content={abs(`/yt/${main.id}.webp`)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={u('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <img class="me" src={u('/photos/about/jan-sarzynski-1200.webp')}
+          srcset={`${u('/photos/about/jan-sarzynski-720.webp')} 720w, ${u('/photos/about/jan-sarzynski-1200.webp')} 1200w`}
+          sizes="(max-width: 760px) 100vw, 50vw" width="1200" height="1600" fetchpriority="high"
+          alt="Jan Sarzyński, zdjęcie czarno-białe" />
+        <div class="intro wrap">
+          <h1 class="display">Jan<br />Sarzyński</h1>
+          <p class="lead">Operator i montażysta z Krakowa. Robię filmy na YouTube od pierwszego ujęcia do gotowego pliku, najchętniej o sporcie. Latam też dronem.</p>
+          <p class="btns">
+            <a class="btn" href="#filmy">Zobacz filmy</a>
+            <a class="btn ghost" href={site.instagram} target="_blank" rel="noopener">Instagram @sarzynsky</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="filmy" class="wrap sec">
+        <h2 class="display">IRONMAN Tallinn 2026</h2>
+        <p class="txt">Pełny dystans IRONMAN na kanał Maćka Dudy. Zdjęcia, montaż i produkcja po mojej stronie.</p>
+        <a class="vid big" href={watch(main.id)} data-yt={main.id} target="_blank" rel="noopener" aria-label={`Odtwórz: ${main.title}`}>
+          <img src={u(`/yt/${main.id}.webp`)} alt="" width="1280" height="720" /><span class="play" aria-hidden="true"></span>
+        </a>
+        <dl class="nums">
+          <div><dt>materiału z Tallinna</dt><dd class="display">1 TB</dd></div>
+          <div><dt>montażu i produkcji</dt><dd class="display">100+ h</dd></div>
+          <div><dt>filmów na tej stronie</dt><dd class="display">{total}</dd></div>
+        </dl>
+      </section>
+
+      <section class="wrap sec" id="zapowiedzi">
+        <h2 class="display">Zapowiedzi na Instagram</h2>
+        <p class="txt">Do filmu z Tallinna powstały też krótkie zapowiedzi: jedna przed startem, druga przed premierą.</p>
+        <ul class="ig">
+          {teasers.map((t) => (
+            <li>
+              <h3>{t.title}</h3>
+              <blockquote class="instagram-media" data-instgrm-permalink={t.url} data-instgrm-version="14">
+                <a href={t.url} target="_blank" rel="noopener">Obejrzyj na Instagramie</a>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap sec">
+        <h2 class="display">Droga do mety</h2>
+        <p class="txt">Przygotowania do startu, odcinek po odcinku: badania, krótsze dystanse i 70.3 w Gdyni.</p>
+        <ul class="grid">
+          {road.map((v) => (
+            <li><a class="vid" href={watch(v.id)} data-yt={v.id} target="_blank" rel="noopener" aria-label={`Odtwórz: ${v.title}`}>
+              <img src={u(`/yt/${v.id}.webp`)} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"></span></a>
+              <p>{v.title}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap sec">
+        <h2 class="display">Błoto, góry, maratony</h2>
+        <p class="txt">Runmageddon, Maraton Warszawski, rowerem przez całą Polskę i Giewont.</p>
+        <ul class="grid">
+          {more.map((v) => (
+            <li><a class="vid" href={watch(v.id)} data-yt={v.id} target="_blank" rel="noopener" aria-label={`Odtwórz: ${v.title}`}>
+              <img src={u(`/yt/${v.id}.webp`)} alt="" width="1280" height="720" loading="lazy" decoding="async" /><span class="play" aria-hidden="true"></span></a>
+              <p>{v.title}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="red">
+        <div class="wrap">
+          <h2 class="display">Mistrz Polski w&nbsp;trójboju siłowym</h2>
+          <p>Trenuję od najmłodszych lat, więc sport znam nie tylko zza kamery. Wiem, jak wygląda wysiłek, który chcę pokazać w kadrze.</p>
+        </div>
+      </section>
+
+      <section class="wrap sec">
+        <h2 class="display">Z kim pracowałem</h2>
+        <p class="txt">Na co dzień robię marketing BMW, MINI i BMW Motorrad w Grupie Dobrzański. Nagrywałem też reklamy dla marek Decathlon, Merrell, GymBeam i Runmageddon.</p>
+        <ul class="logos">
+          {logos.map((c) => <li><img src={u(c.logo)} alt={c.name} style={`height:${c.h}px`} loading="lazy" /></li>)}
+        </ul>
+        <p class="txt gear">Nagrywam na własnym sprzęcie: Sony A7 IV i gimbal. Latam też dronem.</p>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <h2 class="display">Nagrajmy coś razem</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p><a href={site.instagram} target="_blank" rel="noopener">instagram.com/sarzynsky</a></p>
+    </footer>
+
+    <script>
+      // Film ładuje się dopiero po kliknięciu (tryb bez ciasteczek). Bez JavaScriptu link otwiera YouTube.
+      document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) =>
+        a.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          const f = document.createElement('iframe');
+          f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+          f.title = a.getAttribute('aria-label') || 'Film YouTube';
+          f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          const box = document.createElement('div');
+          box.className = a.className;
+          box.append(f);
+          a.replaceWith(box);
+          f.focus();
+        }));
+
+      // Posty z Instagrama wczytują się dopiero, gdy ktoś do nich dojdzie. Bez nich zostaje zwykły link.
+      const ig = document.querySelector('#zapowiedzi');
+      if (ig) new IntersectionObserver((es, o) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        o.disconnect();
+        const j = document.createElement('script');
+        j.src = 'https://www.instagram.com/embed.js';
+        j.async = true;
+        document.body.append(j);
+      }, { rootMargin: '600px' }).observe(ig);
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* bez ziarna na tej stronie: miniatury i teksty mają być w pełni czytelne */
+  body::after { display: none; }
+  .hero { position: relative; min-height: min(100svh, 860px); display: flex; align-items: flex-end; overflow: hidden; background: #0b0b0b; }
+  .hero .me { position: absolute; right: 0; top: 0; width: 56%; height: 100%; object-fit: cover; object-position: 50% 25%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .intro { position: relative; padding-bottom: clamp(32px, 8vh, 88px); }
+  .hero h1 { font-size: clamp(64px, 12vw, 184px); line-height: 1.22; }
+  .lead { max-width: 30em; margin-top: 12px; font-size: clamp(17px, 1.5vw, 21px); color: #fff; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--accent); color: #0b0b0b; font-weight: 500; border: 1px solid var(--accent); }
+  .btn.ghost { background: rgba(11,11,11,.5); color: #fff; border-color: #fff; }
+  .btn:hover { background: #fff; border-color: #fff; color: #0b0b0b; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .sec { padding-top: clamp(72px, 10vw, 128px); max-width: 1440px; margin: 0 auto; }
+  .sec h2, footer h2 { font-size: clamp(38px, 6vw, 84px); }
+  .txt { max-width: 38em; margin: 8px 0 28px; font-size: 18px; color: #ededed; }
+  .vid { position: relative; display: block; aspect-ratio: 16 / 9; background: #1a1a1a; overflow: hidden; }
+  .vid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .vid:hover img { transform: scale(1.03); }
+  .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .play { position: absolute; left: 12px; bottom: 12px; width: 48px; height: 48px; background: var(--accent); }
+  .play::after { content: ''; position: absolute; left: 18px; top: 14px; border: solid transparent; border-width: 10px 0 10px 16px; border-left-color: #0b0b0b; }
+  .big .play { width: 72px; height: 72px; left: 0; bottom: 0; }
+  .big .play::after { left: 28px; top: 22px; border-width: 14px 0 14px 22px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .nums dd { font-size: clamp(30px, 6vw, 80px); }
+  .nums dt { font-size: clamp(15px, 1.4vw, 18px); color: #ededed; }
+  .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px 20px; }
+  .grid p { margin-top: 10px; font-size: 18px; font-weight: 500; color: #fff; }
+  .ig { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 326px), 1fr)); gap: 32px 24px; align-items: start; max-width: 900px; }
+  .ig h3 { margin-bottom: 12px; font-size: 18px; font-weight: 500; }
+  .ig blockquote a { display: flex; align-items: center; justify-content: center; min-height: 160px; border: 1px solid #fff; font-weight: 500; }
+  .ig blockquote a:hover { background: #fff; color: #0b0b0b; }
+  .ig iframe { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+  .red { margin-top: clamp(80px, 11vw, 144px); padding: clamp(48px, 8vw, 104px) 0; background: var(--accent); color: #0b0b0b; }
+  .red .wrap { max-width: 1440px; margin: 0 auto; }
+  .red h2 { font-size: clamp(44px, 8vw, 120px); }
+  .red p { max-width: 34em; margin-top: 12px; font-size: clamp(18px, 1.6vw, 22px); }
+  .logos { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 32px clamp(32px, 5vw, 72px); }
+  .logos img { width: auto; max-width: 240px; object-fit: contain; filter: grayscale(1) brightness(1.6); }
+  .gear { margin: 36px 0 0; }
+  footer { max-width: 1440px; margin: clamp(80px, 11vw, 144px) auto 0; padding-bottom: 72px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(18px, 2.4vw, 28px); border-bottom: 2px solid var(--accent); overflow-wrap: anywhere; }
+  footer p { margin-top: 12px; }
+  footer a:hover { color: var(--accent); }
+  @media (max-width: 760px) {
+    .hero { min-height: 92svh; }
+    .hero .me { width: 100%; height: 78%; object-position: 50% 12%; -webkit-mask-image: linear-gradient(#000 50%, transparent); mask-image: linear-gradient(#000 50%, transparent); }
+    .hero::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(11,11,11,.82) 45%, #0b0b0b 80%); }
+    .intro { z-index: 1; }
+    .btn { width: 100%; justify-content: center; }
+    .nums { gap: 10px; }
+    .big { margin-inline: calc(-1 * var(--pad)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .vid img { transition: none; } html { scroll-behavior: auto; } }
+</style>

@@ -19,6 +19,9 @@ Stałe zasady: bezpieczeństwo, UX/UI (WCAG 2.2 AA, mobile-first), każda zmiana
 
 ## Zmiany
 
+### 2026-12-17
+- **Nowa strona /wideo:** samodzielna wizytówka operatora i montażysty do wysyłania w mailach (bez menu, cennika i koszyka): 14 filmów z YouTube odtwarzanych po kliknięciu, 2 zapowiedzi z Instagrama (wczytywane przy przewinięciu), trójbój siłowy, dron, marki, sprzęt i kontakt. Podgląd linku z miniaturą filmu z Tallinna.
+
 ### 2026-11-24
 - **Belka, podświetlenie:** po najechaniu logo wraca do koloru, lekko się powiększa i dostaje białą poświatę, a za nim pojawia się miękka plama światła; przy kółkach z Instagrama obwódka zmienia się na czerwoną. To samo przy nawigacji klawiaturą.
 - **Twórcy z Instagrama w belce:** @maciek_duda i @paulinadanielak.psycholog jako kółko ze zdjęciem profilowym i nazwą konta, z linkiem do profilu (nowa karta). Zdjęcia zapisane lokalnie jako małe WebP (96 px), więc strona nie łączy się z Instagramem. Usunięte „Dudaily”.
